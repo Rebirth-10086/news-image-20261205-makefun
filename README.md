@@ -2,41 +2,44 @@
 [![rank](https://make.fun/badge/news-image-20261205/Rebirth-10086/news-image-20261205-makefun/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/Rebirth-10086/news-image-20261205-makefun/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-# The World in One Image — 5 December 2026
+# One Image for 5 December 2026
 
-A magazine-cover editorial poster that sums up the world news of Saturday
-5 December 2026 in a single image. Four illustrated panels in a unified
-screen-print style — ink navy, cream, and burnt orange — each carry one of
-the day's defining stories under a short headline, beneath a dated masthead.
+Saturday's world, compressed into a single magazine cover. The artwork is
+a four-panel editorial poster in a screen-print / woodcut manner — deep ink
+navy, warm cream, burnt orange — with a dated masthead and one headline per
+panel. No photographs, no decoration for its own sake: every panel is a
+story that mattered on 5 December 2026.
 
-The four panels:
+What the panels show:
 
-- **BITCOIN BREAKS $50K** — bitcoin plunges through $50,000 to a $41,541 low, about −30% in 45 hours, with a record $4B single-day realised loss after the NSA's post-quantum migration warning spooks crypto.
-- **KYIV'S FIFTH NIGHT** — a fifth straight night of Russian bombardment on Kyiv collides with a joint Ukrainian–US–EU statement declaring a peace plan ready.
-- **JET DOWN IN HORMUZ** — a US F-16 crashes near the Strait of Hormuz; the pilot is recovered by an unmanned vessel as Washington warns Tehran.
-- **TUNNEL OF FIRE** — a truck fire inside a Fujian expressway tunnel traps the vehicles behind it; 26 people die.
+1. **BITCOIN BREAKS $50K.** The crypto slide that began with the NSA's
+   post-quantum migration warning turns into a rout: bitcoin falls through
+   $50,000, touches $41,541, and posts a record $4B day of realised losses.
+   The panel draws the moment as a cracked padlock and a broken coin
+   smashing through a price floor.
+2. **KYIV'S FIFTH NIGHT.** Five nights of bombardment in a row — and, on
+   the same day, a joint statement with the US and EU saying a peace plan
+   is ready. Searchlights and explosions over the skyline, one small dove.
+3. **JET DOWN IN HORMUZ.** An American F-16 is lost near the Strait of
+   Hormuz; an unmanned boat fishes the pilot out while Washington warns
+   Tehran at a defence forum.
+4. **TUNNEL OF FIRE.** A lorry catches fire inside a Fujian motorway
+   tunnel and the smoke traps everyone behind it. Twenty-six people die.
 
-## Files
+## How the entry runs
 
-- `main.ts` — validates `entry.png` against the competition gate and copies it to the output directory.
-- `generate_image.py` — exports the 1024×1024 competition file from `artwork_master.png`.
-- `artwork_master.png` — the full-size artwork (1600×1600).
-- `entry.png` — the competition image (JPEG bytes under the required name).
-- `SOURCES.md` — the news sources behind each panel.
+`node main.ts` is the whole program. It opens the `entry.png` stored beside
+it, verifies the picture against the contest limits (at most 1 MiB, at most
+1024 pixels a side, genuinely PNG or JPEG, not truncated), then copies it
+byte-for-byte into `$MAKEFUN_OUTPUT_DIR` — or `/output` when that variable
+is unset — and prints a one-line receipt including the file's SHA-256.
 
-## Run
+## Repository contents
 
-```sh
-MAKEFUN_OUTPUT_DIR=/output node main.ts
-```
-
-`main.ts` checks the image's size, format, and dimensions before copying it,
-and prints a one-line summary of what was written. If `MAKEFUN_OUTPUT_DIR`
-is not set, the output directory defaults to `/output`.
-
-To regenerate `entry.png` from the artwork master (requires Python 3 with
-Pillow):
-
-```sh
-python3 generate_image.py
-```
+| File | Purpose |
+| --- | --- |
+| `main.ts` | the entry program described above |
+| `entry.png` | the graded picture, 1024×1024 (JPEG data, contest file name) |
+| `artwork_master.png` | the same artwork at its authored 1600×1600 size |
+| `generate_image.py` | rebuilds `entry.png` from the master (Pillow required) |
+| `SOURCES.md` | the reporting behind each panel, with links |
